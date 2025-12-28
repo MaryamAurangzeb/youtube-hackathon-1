@@ -1,0 +1,157 @@
+.features {
+  width: 100%;
+  padding: 4rem 0;
+}
+
+/* Section 1: What This Textbook Covers */
+.whatsCoveredSection {
+  padding: 4rem 0;
+  background-color: var(--ifm-background-surface-color);
+  margin-bottom: 4rem;
+}
+
+/* Section 2: Why This Textbook is AI-Native & Future-Focused */
+.whySection {
+  padding: 4rem 0;
+  background-color: white;
+}
+
+/* Section titles - centered and bold with strong typography */
+.sectionTitle {
+  font-size: 2rem;
+  font-weight: var(--ifm-font-weight-bold);
+  text-align: center;
+  margin-bottom: 1.5rem;
+  color: var(--ifm-heading-color);
+  line-height: 1.2;
+}
+
+/* Section descriptions - explanatory paragraph */
+.sectionDescription {
+  text-align: center;
+  font-size: 1.125rem;
+  color: var(--ifm-color-emphasis-700);
+  max-width: 700px;
+  margin: 0 auto 3rem;
+  line-height: 1.6;
+}
+
+/* Feature cards with rounded corners, soft shadows, and hover animations */
+.featureCard {
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  padding: 2rem;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  transition: all 0.3s ease;
+  border: 1px solid var(--ifm-color-emphasis-200);
+}
+
+.featureCard:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -6px rgba(0, 0, 0, 0.05);
+}
+
+.icon {
+  font-size: 2.5rem;
+  margin-bottom: 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.featureTitle {
+  font-size: 1.25rem;
+  font-weight: var(--ifm-font-weight-semibold);
+  margin: 0 0 1rem 0;
+  color: var(--ifm-heading-color);
+}
+
+.featureDescription {
+  font-size: 1rem;
+  color: var(--ifm-color-emphasis-700);
+  margin: 0;
+  line-height: 1.6;
+}
+
+/* Responsive adjustments */
+@media (max-width: 996px) {
+  .whatsCoveredSection,
+  .whySection {
+    padding: 3rem 0;
+  }
+
+  .sectionTitle {
+    font-size: 1.75rem;
+  }
+
+  .sectionDescription {
+    font-size: 1rem;
+    padding: 0 1rem;
+  }
+
+  .featureCard {
+    margin-bottom: 2rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .features {
+    padding: 3rem 0;
+  }
+
+  .whatsCoveredSection,
+  .whySection {
+    padding: 2rem 0;
+  }
+
+  .sectionTitle {
+    font-size: 1.5rem;
+  }
+
+  .sectionDescription {
+    font-size: 0.95rem;
+    padding: 0 1rem;
+  }
+
+  .featureTitle {
+    font-size: 1.125rem;
+  }
+
+  .featureDescription {
+    font-size: 0.9rem;
+  }
+
+  .icon {
+    font-size: 2rem;
+  }
+}
+
+@media (max-width: 576px) {
+  .sectionTitle {
+    font-size: 1.375rem;
+  }
+
+  .sectionDescription {
+    font-size: 0.9rem;
+  }
+
+  .featureCard {
+    padding: 1.5rem;
+  }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  .featureCard {
+    transition: none;
+  }
+
+  .featureCard:hover {
+    transform: none;
+  }
+}

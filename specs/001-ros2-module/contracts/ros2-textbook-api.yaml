@@ -1,0 +1,112 @@
+# ROS 2 Textbook API Contract
+# This contract defines the interfaces for educational examples in the textbook
+
+openapi: 3.0.0
+info:
+  title: ROS 2 Textbook API
+  description: API contracts for educational examples in the ROS 2 module
+  version: 1.0.0
+
+paths:
+  /ros2/nodes:
+    get:
+      summary: List all active ROS 2 nodes
+      responses:
+        '200':
+          description: List of active nodes
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  nodes:
+                    type: array
+                    items:
+                      type: string
+                    description: List of active node names
+
+  /ros2/topics:
+    get:
+      summary: List all active ROS 2 topics
+      responses:
+        '200':
+          description: List of active topics
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  topics:
+                    type: array
+                    items:
+                      type: string
+                    description: List of active topic names
+
+  /ros2/services:
+    get:
+      summary: List all active ROS 2 services
+      responses:
+        '200':
+          description: List of active services
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  services:
+                    type: array
+                    items:
+                      type: string
+                    description: List of active service names
+
+  /ros2/messages/{topic}:
+    post:
+      summary: Publish a message to a ROS 2 topic
+      parameters:
+        - name: topic
+          in: path
+          required: true
+          schema:
+            type: string
+          description: Topic name to publish to
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              description: Message data to publish
+      responses:
+        '200':
+          description: Message published successfully
+
+  /ros2/urdf/validate:
+    post:
+      summary: Validate a URDF model
+      requestBody:
+        required: true
+        content:
+          application/xml:
+            schema:
+              type: string
+            example: |
+              <?xml version="1.0"?>
+              <robot name="simple_robot">
+                <link name="base_link"/>
+              </robot>
+      responses:
+        '200':
+          description: URDF validation result
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  valid:
+                    type: boolean
+                    description: Whether the URDF is valid
+                  errors:
+                    type: array
+                    items:
+                      type: string
+                    description: List of validation errors if any

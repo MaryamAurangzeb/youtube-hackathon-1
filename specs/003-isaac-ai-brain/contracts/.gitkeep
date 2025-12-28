@@ -1,0 +1,30 @@
+# Isaac AI-Brain Contracts Directory
+
+This directory contains API contracts, interface definitions, and service agreements for the Isaac AI-Brain module.
+
+## Isaac ROS Component Interfaces
+
+### Perception Pipeline Contracts
+- Stereo rectification interface
+- VSLAM processing interface
+- Object detection interface
+- Sensor fusion interface
+
+### Navigation Contracts
+- Path planning interface
+- Motion control interface
+- Humanoid-specific movement interface
+- Safety layer interface
+
+## Isaac Sim Integration Contracts
+
+### Simulation Environment Contracts
+- Asset loading interface
+- Physics simulation interface
+- Rendering quality interface
+- Sensor simulation interface
+
+### Synthetic Data Generation Contracts
+- Dataset generation interface
+- Annotation interface
+- Quality validation interface

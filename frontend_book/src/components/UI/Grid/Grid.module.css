@@ -1,0 +1,48 @@
+.grid {
+  display: grid;
+  gap: var(--spacing-lg);
+  grid-template-columns: repeat(var(--max-columns, 4), minmax(0, 1fr));
+}
+
+/* Responsive breakpoints */
+@media (max-width: 996px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .grid {
+    grid-template-columns: repeat(1, minmax(0, 1fr));
+  }
+}
+
+/* Special case for feature cards (3 columns max) */
+.feature-grid {
+  grid-template-columns: repeat(min(3, var(--max-columns, 3)), minmax(0, 1fr));
+}
+
+@media (max-width: 996px) {
+  .feature-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .feature-grid {
+    grid-template-columns: repeat(1, minmax(0, 1fr));
+  }
+}
+
+/* Accessibility improvements */
+.grid:focus-within {
+  outline: 2px solid var(--ifm-color-primary);
+  outline-offset: 2px;
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  .grid {
+    transition: none;
+  }
+}
